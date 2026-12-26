@@ -5,7 +5,6 @@
   "main": "index.js",
   "scripts": {
     "lint": "npx eslint src",
-    "prestart": "npx tsc",
     "start": "node build/index.js",
     "dev": "npx ts-node-dev --respawn src/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
