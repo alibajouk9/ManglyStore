@@ -15,6 +15,7 @@ export class ConnectionManager {
                 database: config.database.name,
                 user: config.database.user,
                 password: config.database.password,
+                ssl: { rejectUnauthorized: false },
 
                 // Maximum number of PostgreSQL connections
                 max: 20,
