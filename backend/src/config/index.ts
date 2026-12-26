@@ -18,7 +18,7 @@ export default {
         password: process.env.DB_PASSWORD,
     },
     port: process.env.PORT ? parseInt(process.env.PORT) : 3000,
-    host: process.env.HOST || "localhost",
+    host: process.env.HOST || "0.0.0.0",
     auth: {
         secretKey: process.env.JWT_SECRET_KEY || "secret_1234567890",
         tokenExpiration: (process.env.TOKEN_EXPIRATION || "15h") as StringValue,
