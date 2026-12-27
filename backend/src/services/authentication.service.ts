@@ -32,16 +32,14 @@ export class AuthenticationService {
 
     setAccessTokenIntoCookie(res: Response, accessToken: string) {
         res.cookie('token', accessToken, {
-            httpOnly: true,
-            secure: config.isProduction,
+            ...this.cookieOptions(),
             maxAge: ms(this.tokenExpiration)
         })
     }
 
     setRefreshTokenIntoCookie(res: Response, refreshToken: string) {
         res.cookie('refreshToken', refreshToken, {
-            httpOnly: true,
-            secure: config.isProduction,
+            ...this.cookieOptions(),
             maxAge: ms(this.refreshTokenExpiration)
         })
     }
@@ -55,8 +53,8 @@ export class AuthenticationService {
     }
 
     clearTokens(res: Response) {
-        res.clearCookie('token');
-        res.clearCookie('refreshToken');
+        res.clearCookie('token', this.cookieOptions());
+        res.clearCookie('refreshToken', this.cookieOptions());
     }
 
     verifyToken(token: string): UserPayload {
@@ -83,4 +81,11 @@ export class AuthenticationService {
     }
 
 
+    private cookieOptions() {
+        return {
+            httpOnly: true,
+            secure: config.isProduction,
+            sameSite: config.isProduction ? ("none" as const) : ("lax" as const),
+        };
+    }
 }
