@@ -24,7 +24,7 @@ app.use(bodyParser.urlencoded({ extended: true })); // 3mal encoding lal Query p
 app.use(
   cors({
 
-    origin: "http://localhost:3001",
+    origin: "https://manglystore.netlify.app",
 
     credentials: true
 
